@@ -176,10 +176,18 @@ The worker writes a report with:
 - files changed
 - summary
 - verification evidence
+- self-check results
 - risks
 - decisions it cannot make on its own
 
 The report is evidence, not the progress view.
+
+Worker self-check is about submission quality:
+
+- did this patch stay clean
+- did it introduce avoidable complexity
+- are tests and verification strong enough
+- is the scope really single-file, cross-module, or architecture-level
 
 ### 4. Review
 
@@ -192,6 +200,13 @@ The PM checks:
 - regressions
 - missing evidence
 - mismatch between claim and behavior
+- whether the submission quality is acceptable for its scope
+
+PM acceptance is about acceptance quality:
+
+- should this change enter the main line
+- does it fit the product and system goals
+- is the scope-appropriate quality bar met
 
 When the review starts, PM updates `progress.md`.
 

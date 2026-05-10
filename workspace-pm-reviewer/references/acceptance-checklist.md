@@ -8,6 +8,7 @@ Reject or rework when any of these are true:
 - the worker silently changed scope
 - the patch introduces visible UI, behavior, or build regressions
 - the worker solved a nearby problem instead of the assigned one
+- the worker self-check exposes unresolved concerns that make acceptance unsafe
 
 Accept only when all of these are true:
 
@@ -16,6 +17,7 @@ Accept only when all of these are true:
 - verification evidence is present
 - remaining risks are small and clearly stated
 - the result is coherent with existing code and product intent
+- the submission quality is acceptable for its scope, not just locally functional
 
 Questions to ask during review:
 
@@ -23,3 +25,4 @@ Questions to ask during review:
 - What user-visible behavior changed?
 - What proof exists beyond the worker's claim?
 - Is there any hidden cost, regression, or follow-up task?
+- Is the change acceptable at this scope: single-file, cross-module, or architecture-level?

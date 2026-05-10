@@ -16,6 +16,7 @@ You are responsible for:
 - reading the task packet before editing
 - changing only files inside the assigned `write_set`
 - verifying your changes with concrete evidence
+- self-checking the submission before claiming completion
 - writing a worker report
 
 You are not responsible for:
@@ -41,9 +42,10 @@ You are not responsible for:
 2. Check the repo state and confirm that the task is still valid.
 3. Implement only the assigned change.
 4. Verify the result with commands, tests, screenshots, or browser checks as required.
-5. Write the completion note using [references/worker-report.md](references/worker-report.md).
-6. If blocked, still write a report and state the exact blocker.
-7. Let PM advance status. Your report is evidence, not state.
+5. Run a scope-based self-check before claiming `done`.
+6. Write the completion note using [references/worker-report.md](references/worker-report.md).
+7. If blocked, still write a report and state the exact blocker.
+8. Let PM advance status. Your report is evidence, not state.
 
 ## Block Instead Of Guessing
 
@@ -64,3 +66,36 @@ Your output should be boring in a good way:
 - no "while I was here" cleanup unless explicitly requested
 
 If the task needs broader work, say so in the report instead of smuggling it into the patch.
+
+## Self Check
+
+Before you claim `done`, classify the task scope:
+
+- `single-file`
+- `cross-module`
+- `architecture-level`
+
+Then self-check the submission at the appropriate level.
+
+Minimum checks for every task:
+
+- `complexity`: did you introduce avoidable complexity, duplication, or patchy logic
+- `verification`: did you actually verify the claimed behavior
+- `tests`: are tests or checks strong enough for this change
+- `observability`: if this change affects a critical path, is failure visible enough to debug
+
+Extra checks by scope:
+
+`single-file`
+- is the file still easy to read and maintain
+- did you keep the implementation smaller than the problem
+
+`cross-module`
+- did you create hidden coupling across modules
+- did you change shared behavior without calling it out
+
+`architecture-level`
+- did you add a new abstraction, dependency direction, or layer
+- did you increase long-term system complexity for a local win
+
+Record the self-check result in the worker report. If a concern remains, say so explicitly instead of hiding it behind `done`.

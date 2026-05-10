@@ -23,6 +23,15 @@ packet_revision: 1
 - result: pass/fail
 - observed: concise behavior summary
 
+## Self Check
+- scope: single-file | cross-module | architecture-level
+- complexity: ok | concern
+- verification: ok | concern
+- tests: ok | concern
+- observability: ok | concern
+- notes:
+  - only include when there is a real concern or tradeoff
+
 ## Risks
 - remaining limitation
 - possible follow-up
