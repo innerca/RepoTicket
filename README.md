@@ -138,11 +138,23 @@ Keep the boundary hard:
 - the worker-side client should load `workspace-worker`
 - do not let the worker improvise its own task definition just because it installed the skill successfully
 
-## Necessary Human Injection
+## Role Injection Policy
 
-Do not rely entirely on automatic skill matching.
+Automatic skill matching may happen, but it is not part of the protocol.
 
-When the task matters, a human should explicitly inject the intended role at handoff time. That can be as simple as opening the correct client, asking it to read the corresponding `SKILL.md`, and restating the role in one sentence.
+For these two role skills, the protocol assumes explicit role injection by a human. Do not rely on automatic matching for correctness.
+
+Explicit injection is required when:
+
+- a new client session starts
+- work is handed from PM to worker
+- work is handed from worker back to PM for review
+- the active role changes
+- the task is important enough that role drift would be costly
+
+Explicit injection is not optional protocol sugar. It is the small human control layer that keeps the system simple without building a heavier control plane.
+
+At handoff time, a human should explicitly inject the intended role. That can be as simple as opening the correct client, asking it to read the corresponding `SKILL.md`, and restating the role in one sentence.
 
 Example PM-side injection:
 

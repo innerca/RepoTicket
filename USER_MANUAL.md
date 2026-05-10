@@ -68,9 +68,19 @@ Do not intervene here unless needed:
 
 Your role is closer to a producer than a courier.
 
-## Necessary Human Injection
+## Role Injection Policy
 
-Keep one small human step at each handoff.
+Automatic skill matching may happen, but it is not part of the protocol.
+
+For these two role skills, explicit role injection is the default and expected mode.
+
+Use explicit injection whenever:
+
+- a new client session starts
+- PM hands work to worker
+- worker hands the result back for review
+- the active role changes
+- the task is important enough that role drift would be expensive
 
 Do not assume the right skill will always trigger automatically. For important tasks, explicitly tell the active client to read the relevant `SKILL.md` and restate its role before work begins.
 
@@ -90,6 +100,11 @@ This is the intentional human layer in the system:
 
 - explicit enough to avoid accidental role drift
 - light enough to avoid building a control plane you do not want
+
+Protocol rule:
+
+- automatic matching is allowed
+- explicit injection is required for role correctness
 
 ## Recommended Repo Structure
 
