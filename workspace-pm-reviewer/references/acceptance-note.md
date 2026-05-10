@@ -18,6 +18,7 @@ reviewer: pm
 ## Final Notes
 - residual risks
 - follow-up tasks if any
+- progress event appended by PM
 ```
 
 Allowed decisions:
@@ -28,3 +29,5 @@ Allowed decisions:
 - `cancelled`
 
 Do not mark `accepted` if verification is missing.
+
+After writing the acceptance note, append the corresponding event to `progress.md`.

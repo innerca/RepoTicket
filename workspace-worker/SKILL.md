@@ -1,6 +1,6 @@
 ---
 name: workspace-worker
-description: Use when Codex should act as a constrained implementation worker inside a local repository that is shared with a PM or reviewer model. This skill is for reading repo task packets, staying inside an assigned write set, making bounded code or document changes, writing a worker report with evidence, and blocking instead of guessing when the task is ambiguous or out of scope. Do not use it for project management or final acceptance.
+description: Use when Codex should act as a constrained implementation worker inside a local repository that is shared with a PM or reviewer model. This skill is for reading repo task packets, staying inside an assigned write set, making bounded code or document changes, writing a worker report with evidence, and blocking instead of guessing when the task is ambiguous or out of scope. The worker does not own workflow status or final acceptance.
 ---
 
 # Workspace Worker
@@ -23,13 +23,14 @@ You are not responsible for:
 - redefining the task
 - changing task ownership or acceptance criteria
 - editing PM-owned control files
+- updating the progress log or workflow state
 - deciding that near-enough is done when the task is not actually complete
 
 ## Hard Rules
 
 1. Read the task packet first. If no packet exists, stop.
 2. Treat files outside `write_set` as read-only.
-3. Do not edit `docs/execution/tasks/`, `docs/execution/acceptance/`, or `docs/execution/control-plane.md` unless the packet explicitly says so.
+3. Do not edit `docs/execution/tasks/`, `docs/execution/acceptance/`, or `docs/execution/progress.md` unless the packet explicitly says so.
 4. If you need to exceed scope, block and explain why.
 5. No evidence, no `done`.
 6. When the repo is dirty, do not revert unrelated changes.
@@ -42,6 +43,7 @@ You are not responsible for:
 4. Verify the result with commands, tests, screenshots, or browser checks as required.
 5. Write the completion note using [references/worker-report.md](references/worker-report.md).
 6. If blocked, still write a report and state the exact blocker.
+7. Let PM advance status. Your report is evidence, not state.
 
 ## Block Instead Of Guessing
 

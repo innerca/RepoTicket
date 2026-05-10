@@ -1,42 +1,43 @@
-# Control Plane Contract
+# Progress Log Contract
 
-Keep the control plane small. It is not a project wiki.
+Keep the control surface small. It is not a project wiki.
 
 Recommended structure:
 
 ```text
 docs/execution/
-  control-plane.md
+  progress.md
   tasks/
   reports/
   acceptance/
 ```
 
-Suggested sections for `control-plane.md`:
+Suggested content for `progress.md`:
 
 ```md
-# Control Plane
+## 2026-05-10 21:10 WORK-001 pm
+event: created
+work_type: feature
+summary: packet created for latest page cleanup
 
-## Current Goal
-- one or two active product goals
+## 2026-05-10 21:30 WORK-001 pm
+event: sent_to_worker
+summary: revision 1 assigned
 
-## Active Tasks
-- TASK-001: short label, owner, status
-- TASK-002: short label, owner, status
+## 2026-05-10 22:10 WORK-001 pm
+event: in_review
+summary: worker report received
 
-## File Ownership
-- docs/execution/control-plane.md -> pm
-- docs/execution/tasks/* -> pm
-- docs/execution/reports/* -> worker
-- docs/execution/acceptance/* -> pm
-- product files -> assigned per task packet
-
-## Current Decisions
-- decision with date and reason
+## 2026-05-10 22:25 WORK-001 pm
+event: accepted
+summary: review passed
 ```
 
 Rules:
 
-- do not track every tiny event
-- do not let the worker rewrite project decisions
-- use task files and reports for detail, not `control-plane.md`
+- only PM or reviewer appends status events
+- worker does not edit `progress.md`
+- use task files, reports, and acceptance notes for detail
+- use `progress.md` for state transitions only
+- do not delete or rewrite old events
+- infer current state from the latest valid event for a work item

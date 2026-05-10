@@ -40,3 +40,5 @@ Allowed status values:
 Do not use `done` if verification is missing or if the task still requires unapproved scope expansion.
 
 If you are responding to a rework pass, include the packet revision you worked against.
+
+The worker report does not change workflow status. PM decides whether it becomes `in_review`, `rework`, `accepted`, or `blocked` in `progress.md`.
