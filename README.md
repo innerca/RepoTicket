@@ -23,7 +23,7 @@ The design goal is simple:
 `workspace-pm-reviewer`
 - reads the user goal
 - writes task packets
-- appends progress events
+- updates the progress view
 - defines `write_set`, constraints, and acceptance
 - reviews worker output
 - decides `accepted`, `rework`, `blocked`, or `cancelled`
@@ -33,7 +33,7 @@ The design goal is simple:
 - edits only the assigned files
 - verifies the result
 - writes a worker report
-- does not write workflow status
+- does not maintain progress
 - blocks instead of guessing
 
 `user`
@@ -47,16 +47,16 @@ The design goal is simple:
 ```mermaid
 flowchart TD
     A["User defines goal"] --> B["PM skill writes or updates a work item packet"]
-    B --> C["PM appends created or sent_to_worker in progress.md"]
+    B --> C["PM updates progress.md"]
     C --> D["Worker skill executes inside write_set"]
     D --> E["Worker writes report with evidence"]
     E --> F["User asks PM skill to review"]
-    F --> G["PM appends in_review in progress.md"]
+    F --> G["PM updates progress.md for review"]
     G --> H{"Review outcome"}
-    H -->|accepted| I["PM writes acceptance note and appends accepted"]
-    H -->|rework same scope| J["PM appends rework and bumps packet revision"]
-    H -->|new scope or new risk| K["PM appends blocked or rework and creates follow-up item"]
-    H -->|blocked| L["PM appends blocked"]
+    H -->|accepted| I["PM writes acceptance note and marks done"]
+    H -->|rework same scope| J["PM records rework and bumps packet revision"]
+    H -->|new scope or new risk| K["PM creates follow-up item"]
+    H -->|blocked| L["PM marks blocked"]
     J --> D
     K --> D
     L --> B
@@ -96,7 +96,7 @@ Ownership:
 - PM writes `acceptance/`
 
 Product files are assigned per task via `write_set`.
-`progress.md` is append-only and is the only status truth.
+`progress.md` is the single human-readable progress view.
 
 ## Installation
 
@@ -147,7 +147,7 @@ Use two clients:
 
 The PM client creates or updates work item packets.
 The worker client reads them from the repository and writes reports back into the repository.
-The PM client alone appends workflow status in `progress.md`.
+The PM client alone maintains `progress.md`.
 
 This avoids chat-based message relaying and keeps the collaboration state on disk.
 

@@ -41,4 +41,4 @@ Do not use `done` if verification is missing or if the task still requires unapp
 
 If you are responding to a rework pass, include the packet revision you worked against.
 
-The worker report does not change workflow status. PM decides whether it becomes `in_review`, `rework`, `accepted`, or `blocked` in `progress.md`.
+The worker report does not maintain `progress.md`. PM updates the progress view after reading the report.

@@ -17,7 +17,7 @@ In this manual, `task` means a bounded work item. A task can be a `feature`, `bu
 
 The repository is the source of truth.
 
-The worker does not need a forwarded chat transcript if the task packet, report, acceptance note, and progress log all live in the repo.
+The worker does not need a forwarded chat transcript if the task packet, report, acceptance note, and progress view all live in the repo.
 
 That gives you:
 
@@ -32,17 +32,17 @@ That gives you:
 flowchart LR
     A["User asks for a change"] --> B["PM skill explores and narrows scope"]
     B --> C["PM writes WORK-### packet with work_type"]
-    C --> D["PM appends created or sent_to_worker in progress.md"]
+    C --> D["PM updates progress.md"]
     D --> E["Worker reads packet"]
     E --> F["Worker edits code in write_set"]
     F --> G["Worker writes WORK-### report"]
     G --> H["User asks PM skill to review"]
-    H --> I["PM appends in_review in progress.md"]
+    H --> I["PM updates progress.md for review"]
     I --> J{"Decision"}
-    J -->|accepted| K["Acceptance note written and accepted appended"]
-    J -->|rework same scope| L["PM updates same packet revision and appends rework"]
-    J -->|new scope| M["PM creates follow-up work item and appends event"]
-    J -->|blocked| N["PM appends blocked"]
+    J -->|accepted| K["Acceptance note written and work item marked done"]
+    J -->|rework same scope| L["PM updates same packet revision and records rework"]
+    J -->|new scope| M["PM creates follow-up work item"]
+    J -->|blocked| N["PM marks blocked"]
     L --> E
     M --> E
     N --> C
@@ -92,50 +92,40 @@ This is the core design tradeoff:
 - one writable status surface
 - many readable evidence surfaces
 
-That makes status easier to trust, because only one role is allowed to advance it.
+That keeps progress easy to scan without turning the docs into a workflow engine.
 
-## Progress Log
+## Progress View
 
-`progress.md` is the only status truth.
+`progress.md` is the single PM-owned progress view.
 
 Rules:
 
-- only PM or reviewer appends to it
+- only PM or reviewer updates it
 - worker never edits it
-- entries are append-only
-- current state is inferred from the latest valid event for a work item
+- keep updates lightweight
+- use it to answer "have we sent it, is it in review, is it done, or is it blocked?"
 
-Recommended event types:
+Recommended labels:
 
-- `created`
-- `sent_to_worker`
-- `worker_report_received`
+- `queued`
+- `doing`
 - `in_review`
 - `rework`
 - `blocked`
-- `accepted`
+- `done`
 - `cancelled`
 
 Recommended shape:
 
 ```md
-## 2026-05-10 21:10 WORK-001 pm
-event: created
-work_type: bugfix
-summary: create packet for search disclosure fix
-
-## 2026-05-10 21:40 WORK-001 pm
-event: sent_to_worker
-summary: revision 1 handed to worker
-
-## 2026-05-10 22:15 WORK-001 pm
-event: in_review
-summary: worker report received and review started
-
-## 2026-05-10 22:28 WORK-001 pm
-event: rework
-summary: same scope, copy still unclear, revise packet
+| Work Item | Type | Progress | Notes |
+| --- | --- | --- | --- |
+| WORK-001 | bugfix | in_review | worker report received |
+| WORK-002 | feature | doing | worker implementing revision 1 |
+| WORK-003 | docs | blocked | waiting for user decision |
 ```
+
+You can keep older progress notes below the table if useful, but the main point is fast visibility, not detailed event sourcing.
 
 ## Lifecycle Stages
 
@@ -165,7 +155,7 @@ Suggested `work_type` values:
 
 Without those fields, the work item is not ready.
 
-After the packet exists, the PM appends `created` or `sent_to_worker` to `progress.md`.
+After the packet exists, the PM updates `progress.md`.
 
 ### 2. Execute
 
@@ -177,7 +167,7 @@ The worker must not:
 - expand the scope silently
 - edit PM-owned control files
 - claim `done` without verification
-- update workflow status on its own
+- maintain progress on its own
 
 ### 3. Report
 
@@ -189,7 +179,7 @@ The worker writes a report with:
 - risks
 - decisions it cannot make on its own
 
-The report is evidence, not status.
+The report is evidence, not the progress view.
 
 ### 4. Review
 
@@ -203,7 +193,7 @@ The PM checks:
 - missing evidence
 - mismatch between claim and behavior
 
-When the review starts, PM appends `in_review` to `progress.md`.
+When the review starts, PM updates `progress.md`.
 
 ### 5. Decide
 
@@ -216,7 +206,7 @@ The PM writes one of these outcomes:
 
 If the result needs more than a tiny local patch, prefer `rework` over silent rescue.
 
-Only PM writes the decision into the status flow.
+Only PM records the review outcome in the progress view.
 
 ## Rework Loop
 
@@ -344,7 +334,7 @@ You can also ask the worker-side model to install its own skill by reading this 
 
 - the worker still reads work item packets from the repo
 - the worker still does not own acceptance
-- the worker still does not own status
+- the worker still does not own progress tracking
 - the worker still must stay inside `write_set`
 
 ## First Run
@@ -378,7 +368,7 @@ You know the system is working when:
 
 - the worker does not need much restating
 - work item packets are short but specific
-- `progress.md` tells you the current state at a glance
+- `progress.md` tells you at a glance what was sent, what is being worked on, and what needs review
 - reports contain evidence instead of storytelling
 - PM reviews find real problems early
 - you only step in for decisions, not for transport
