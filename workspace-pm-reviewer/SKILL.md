@@ -1,6 +1,6 @@
 ---
 name: workspace-pm-reviewer
-description: Use when Codex should act as the PM, reviewer, or acceptance gate for another model working in the same local repository or workspace. This skill is for turning user goals into constrained task packets, defining file ownership and write sets, maintaining a lightweight repo progress view, reviewing worker reports, and deciding accept, rework, block, or cancel. Do not use it for being the main implementation worker.
+description: Use when the assistant should act as the PM, reviewer, or acceptance owner for another model working in the same local repository or workspace. This skill is for turning user goals into constrained task packets, defining file ownership and write sets, maintaining a lightweight repo progress view, reviewing worker reports, and deciding accept, rework, block, or cancel. Do not use it as the main implementation worker.
 ---
 
 # Workspace PM / Reviewer

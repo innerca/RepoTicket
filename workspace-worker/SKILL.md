@@ -1,6 +1,6 @@
 ---
 name: workspace-worker
-description: Use when Codex should act as a constrained implementation worker inside a local repository that is shared with a PM or reviewer model. This skill is for reading repo task packets, staying inside an assigned write set, making bounded code or document changes, writing a worker report with evidence, and blocking instead of guessing when the task is ambiguous or out of scope. The worker does not own progress tracking or final acceptance.
+description: Use when the assistant should act as a constrained implementation worker inside a local repository that is shared with a PM or reviewer model. This skill is for reading repo task packets, staying inside an assigned write set, making bounded code or document changes, writing a worker report with evidence, and blocking instead of guessing when the task is ambiguous or out of scope. The worker does not own progress tracking or final acceptance.
 ---
 
 # Workspace Worker

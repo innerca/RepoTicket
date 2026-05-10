@@ -68,6 +68,29 @@ Do not intervene here unless needed:
 
 Your role is closer to a producer than a courier.
 
+## Necessary Human Injection
+
+Keep one small human step at each handoff.
+
+Do not assume the right skill will always trigger automatically. For important tasks, explicitly tell the active client to read the relevant `SKILL.md` and restate its role before work begins.
+
+Recommended PM-side injection:
+
+```text
+Read workspace-pm-reviewer/SKILL.md in this repository. Act only as the PM and reviewer. Do not become the implementation worker.
+```
+
+Recommended worker-side injection:
+
+```text
+Read workspace-worker/SKILL.md in this repository. Act only as the execution worker for the current task packet. Stay inside write_set, self-check, and report with evidence.
+```
+
+This is the intentional human layer in the system:
+
+- explicit enough to avoid accidental role drift
+- light enough to avoid building a control plane you do not want
+
 ## Recommended Repo Structure
 
 Inside the target project, create:

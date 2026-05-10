@@ -138,6 +138,26 @@ Keep the boundary hard:
 - the worker-side client should load `workspace-worker`
 - do not let the worker improvise its own task definition just because it installed the skill successfully
 
+## Necessary Human Injection
+
+Do not rely entirely on automatic skill matching.
+
+When the task matters, a human should explicitly inject the intended role at handoff time. That can be as simple as opening the correct client, asking it to read the corresponding `SKILL.md`, and restating the role in one sentence.
+
+Example PM-side injection:
+
+```text
+Read workspace-pm-reviewer/SKILL.md in this repository. Act only as the PM and reviewer. Do not become the main implementation worker.
+```
+
+Example worker-side injection:
+
+```text
+Read workspace-worker/SKILL.md in this repository. Act only as the execution worker for the current task packet. Stay inside write_set and report with evidence.
+```
+
+This extra human step is intentional. It reduces accidental role drift and does not require adding more workflow machinery.
+
 ## Recommended Operating Mode
 
 Use two clients:
